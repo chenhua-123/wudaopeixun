@@ -1,0 +1,105 @@
+<!--pages/courses/detail.wxml-->
+<view class="container">
+  <!-- 课程头图 -->
+  <view class="course-header">
+    <image class="cover" src="{{course.cover_image}}" mode="aspectFill"></image>
+    <view class="header-info">
+      <view class="course-name">{{course.course_name}}</view>
+      <view class="course-meta">
+        <text class="tag">{{course.dance_type}}</text>
+        <text class="tag level-{{course.level}}">{{levelText[course.level]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程价格 -->
+  <view class="price-section">
+    <view class="price">
+      <text class="symbol">¥</text>
+      <text class="amount">{{course.price}}</text>
+    </view>
+    <view class="meta">
+      <text>{{course.total_classes}}课时</text>
+      <text class="dot">·</text>
+      <text>{{course.enrollment_count}}人报名</text>
+    </view>
+  </view>
+
+  <!-- 课程信息 -->
+  <view class="info-section">
+    <view class="info-title">课程信息</view>
+    <view class="info-list">
+      <view class="info-item">
+        <text class="label">课程时长</text>
+        <text class="value">每节{{course.duration_per_class}}分钟</text>
+      </view>
+      <view class="info-item">
+        <text class="label">总课时</text>
+        <text class="value">{{course.total_classes}}课时</text>
+      </view>
+      <view class="info-item">
+        <text class="label">班级人数</text>
+        <text class="value">{{course.min_students}}-{{course.max_students}}人</text>
+      </view>
+      <view class="info-item">
+        <text class="label">适合年龄</text>
+        <text class="value">{{course.age_range_min}}-{{course.age_range_max}}岁</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 课程介绍 -->
+  <view class="section">
+    <view class="section-title">课程介绍</view>
+    <view class="description">{{course.description}}</view>
+  </view>
+
+  <!-- 教学大纲 -->
+  <view class="section" wx:if="{{course.syllabus && course.syllabus.length > 0}}">
+    <view class="section-title">教学大纲</view>
+    <view class="syllabus">
+      <view class="syllabus-item" wx:for="{{course.syllabus}}" wx:key="index">
+        <view class="syllabus-number">第{{index + 1}}节</view>
+        <view class="syllabus-content">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开班计划 -->
+  <view class="section">
+    <view class="section-title">开班计划</view>
+    <view class="class-list">
+      <view class="class-item" wx:for="{{classes}}" wx:key="id">
+        <view class="class-info">
+          <view class="class-name">{{item.class_name}}</view>
+          <view class="class-meta">
+            <text>{{item.coach_name}}</text>
+            <text class="dot">·</text>
+            <text>{{item.start_date}}</text>
+          </view>
+          <view class="class-status">
+            <text class="status-{{item.status}}">{{statusText[item.status]}}</text>
+            <text class="count">{{item.current_students}}/{{item.max_students}}人</text>
+          </view>
+        </view>
+        <view class="class-action">
+          <button class="btn-enroll" bindtap="enrollClass" data-class-id="{{item.id}}" wx:if="{{item.status === 'enrolling' && item.current_students < item.max_students}}">立即报名</button>
+          <button class="btn-disabled" disabled wx:else>{{item.current_students >= item.max_students ? '已满' : '停止招生'}}</button>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{classes.length === 0}}">
+        <text>暂无开班计划</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer">
+    <button class="btn-contact" bindtap="contactService">
+      <image src="/images/icon-service.png"></image>
+      <text>咨询</text>
+    </button>
+    <button class="btn-enroll-now" bindtap="enrollNow">立即报名</button>
+  </view>
+</view>

@@ -1,0 +1,83 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 轮播图 -->
+  <swiper class="banner" indicator-dots autoplay interval="3000" circular>
+    <swiper-item wx:for="{{banners}}" wx:key="index">
+      <image src="{{item}}" mode="aspectFill"></image>
+    </swiper-item>
+  </swiper>
+
+  <!-- 快捷入口 -->
+  <view class="quick-menu">
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/courses/list">
+      <image src="/images/icon-course.png" mode="aspectFit"></image>
+      <text>浏览课程</text>
+    </view>
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/enrollment/list">
+      <image src="/images/icon-enrollment.png" mode="aspectFit"></image>
+      <text>我的报名</text>
+    </view>
+    <view class="menu-item" bindtap="navigateTo" data-url="/pages/schedule/calendar">
+      <image src="/images/icon-schedule.png" mode="aspectFit"></image>
+      <text>课程表</text>
+    </view>
+    <view class="menu-item" bindtap="contactService">
+      <image src="/images/icon-service.png" mode="aspectFit"></image>
+      <text>联系客服</text>
+    </view>
+  </view>
+
+  <!-- 热门课程 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title">热门课程</text>
+      <text class="more" bindtap="navigateTo" data-url="/pages/courses/list">更多 ></text>
+    </view>
+
+    <view class="course-list">
+      <view class="course-item" wx:for="{{hotCourses}}" wx:key="id" bindtap="goToCourseDetail" data-id="{{item.id}}">
+        <image class="course-cover" src="{{item.cover_image}}" mode="aspectFill"></image>
+        <view class="course-info">
+          <view class="course-name">{{item.course_name}}</view>
+          <view class="course-tags">
+            <text class="tag">{{item.dance_type}}</text>
+            <text class="tag">{{item.level}}</text>
+          </view>
+          <view class="course-bottom">
+            <text class="price">¥{{item.price}}</text>
+            <text class="enrollment">{{item.enrollment_count}}人报名</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 明星教练 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title">明星教练</text>
+    </view>
+
+    <scroll-view class="coach-list" scroll-x>
+      <view class="coach-item" wx:for="{{coaches}}" wx:key="id">
+        <image class="coach-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+        <view class="coach-name">{{item.real_name}}</view>
+        <view class="coach-specialty">{{item.specialties[0]}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 最新动态 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title">最新动态</text>
+    </view>
+
+    <view class="news-list">
+      <view class="news-item" wx:for="{{news}}" wx:key="index">
+        <view class="news-date">{{item.date}}</view>
+        <view class="news-content">{{item.content}}</view>
+      </view>
+    </view>
+  </view>
+</view>

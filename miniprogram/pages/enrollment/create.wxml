@@ -1,0 +1,137 @@
+<!--pages/enrollment/create.wxml-->
+<view class="container">
+  <view class="form">
+    <!-- 课程信息 -->
+    <view class="section">
+      <view class="section-title">课程信息</view>
+      <view class="course-card">
+        <image class="course-cover" src="{{course.cover_image}}" mode="aspectFill"></image>
+        <view class="course-info">
+          <view class="course-name">{{course.course_name}}</view>
+          <view class="course-meta">
+            <text>{{course.dance_type}}</text>
+            <text class="dot">·</text>
+            <text>{{course.total_classes}}课时</text>
+          </view>
+          <view class="course-price">¥{{course.price}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 选择班级 -->
+    <view class="section">
+      <view class="section-title required">选择班级</view>
+      <view class="class-selector" bindtap="selectClass">
+        <view class="selected-class" wx:if="{{selectedClass}}">
+          <view class="class-name">{{selectedClass.class_name}}</view>
+          <view class="class-info">
+            <text>{{selectedClass.coach_name}}</text>
+            <text class="dot">·</text>
+            <text>{{selectedClass.start_date}}开课</text>
+          </view>
+        </view>
+        <view class="placeholder" wx:else>请选择班级</view>
+        <image class="arrow" src="/images/arrow-right.png"></image>
+      </view>
+    </view>
+
+    <!-- 学员信息 -->
+    <view class="section">
+      <view class="section-title">学员信息</view>
+      <view class="form-item">
+        <text class="label">姓名</text>
+        <text class="value">{{userInfo.real_name || '未设置'}}</text>
+      </view>
+      <view class="form-item">
+        <text class="label">手机号</text>
+        <text class="value">{{userInfo.phone || '未设置'}}</text>
+      </view>
+      <view class="tips" wx:if="{{!userInfo.real_name || !userInfo.phone}}">
+        <text>请先完善个人信息</text>
+        <text class="link" bindtap="goToProfile">去完善 ></text>
+      </view>
+    </view>
+
+    <!-- 优惠信息 -->
+    <view class="section">
+      <view class="section-title">优惠信息</view>
+      <view class="discount-list">
+        <view class="discount-item" bindtap="selectDiscount">
+          <text class="discount-text">{{selectedDiscount ? selectedDiscount.name : '暂无可用优惠'}}</text>
+          <image class="arrow" src="/images/arrow-right.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="section">
+      <view class="section-title">备注</view>
+      <textarea class="textarea" placeholder="请输入备注信息（选填）" value="{{remarks}}" bindinput="inputRemarks" maxlength="200"></textarea>
+    </view>
+
+    <!-- 费用明细 -->
+    <view class="section">
+      <view class="section-title">费用明细</view>
+      <view class="fee-list">
+        <view class="fee-item">
+          <text class="label">课程费用</text>
+          <text class="value">¥{{course.price}}</text>
+        </view>
+        <view class="fee-item" wx:if="{{discountAmount > 0}}">
+          <text class="label">优惠减免</text>
+          <text class="value discount">-¥{{discountAmount}}</text>
+        </view>
+        <view class="fee-total">
+          <text class="label">实付金额</text>
+          <text class="amount">¥{{totalAmount}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 协议 -->
+    <view class="agreement">
+      <checkbox-group bindchange="agreeChange">
+        <label>
+          <checkbox value="agree" checked="{{agreed}}" color="#6C5CE7"/>
+          <text>我已阅读并同意</text>
+          <text class="link" bindtap="showAgreement">《报名协议》</text>
+        </label>
+      </checkbox-group>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="footer">
+    <view class="total">
+      <text class="label">实付</text>
+      <text class="amount">¥{{totalAmount}}</text>
+    </view>
+    <button class="btn-submit" bindtap="submitEnrollment" disabled="{{!canSubmit}}">确认报名并支付</button>
+  </view>
+
+  <!-- 班级选择弹窗 -->
+  <view class="modal" wx:if="{{showClassModal}}" bindtap="closeClassModal">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-title">选择班级</view>
+      <scroll-view class="class-list" scroll-y>
+        <view class="class-option" wx:for="{{classes}}" wx:key="id" bindtap="chooseClass" data-class="{{item}}">
+          <view class="class-info">
+            <view class="class-name">{{item.class_name}}</view>
+            <view class="class-meta">
+              <text>教练: {{item.coach_name}}</text>
+            </view>
+            <view class="class-meta">
+              <text>开课时间: {{item.start_date}}</text>
+            </view>
+            <view class="class-meta">
+              <text>{{item.current_students}}/{{item.max_students}}人</text>
+              <text class="status-{{item.status}}">{{item.status === 'enrolling' ? '招生中' : '已满'}}</text>
+            </view>
+          </view>
+          <image class="check" src="/images/check.png" wx:if="{{selectedClass && selectedClass.id === item.id}}"></image>
+        </view>
+      </scroll-view>
+      <button class="modal-close" bindtap="closeClassModal">关闭</button>
+    </view>
+  </view>
+</view>
